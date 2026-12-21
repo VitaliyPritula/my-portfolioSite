@@ -5,7 +5,7 @@ import { LanguageProvider } from "@/src/components/language-provider";
 import { siteDescription, siteName, siteUrl } from "@/lib/site";
 import "./globals.css";
 
-const title = `Сайти, що перетворюють відвідувачів на заявки · ${siteName} · фронтенд-розробник`;
+const title = `Сайти, магазини й вебзастосунки для конкретних задач бізнесу · ${siteName} · фронтенд-розробник`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
