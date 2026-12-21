@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { useLanguage } from "@/components/language-provider";
+import { useLanguage } from "@/src/components/language-provider";
 import { contacts } from "@/lib/content";
 
 const secondaryLinks = [
@@ -30,8 +30,10 @@ export const Contact = () => {
       name: value("name"),
       contact: value("contact"),
       type: value("type"),
+      budget: value("budget"),
       deadline: value("deadline"),
       details: value("details"),
+      website: value("website"),
     };
 
     try {
@@ -83,7 +85,27 @@ export const Contact = () => {
             {contacts.email} · {t.contact.note}
           </p>
 
-          <div className="mt-12 flex gap-6 text-sm text-white/70">
+          <div className="mt-12 rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+            <h3 className="text-base font-semibold tracking-tight">{t.contact.start.title}</h3>
+            <ul className="mt-4 space-y-2.5 text-sm text-white/75">
+              {t.contact.start.items.map((item) => (
+                <li key={item} className="flex gap-3">
+                  <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-white/60" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <ul className="mt-8 flex flex-wrap gap-2">
+            {t.contact.stack.map((tech) => (
+              <li key={tech} className="rounded-full border border-white/15 px-3 py-1 text-xs text-white/70">
+                {tech}
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-8 flex gap-6 text-sm text-white/70">
             {secondaryLinks.map((link) => (
               <a
                 key={link.label}
@@ -144,6 +166,25 @@ export const Contact = () => {
                     {service.title}
                   </option>
                 ))}
+                <option value={form.auditOption} className="text-ink">
+                  {form.auditOption}
+                </option>
+              </select>
+            </div>
+
+            <div>
+              <label htmlFor="brief-budget" className={labelClass}>
+                {form.budget}
+              </label>
+              <select id="brief-budget" name="budget" defaultValue="" className={`${fieldClass} appearance-none`}>
+                <option value="" disabled className="text-ink">
+                  —
+                </option>
+                {form.budgetOptions.map((option) => (
+                  <option key={option} value={option} className="text-ink">
+                    {option}
+                  </option>
+                ))}
               </select>
             </div>
 
@@ -172,6 +213,11 @@ export const Contact = () => {
                 placeholder={form.placeholders.deadline}
                 className={fieldClass}
               />
+            </div>
+
+            <div aria-hidden="true" className="hidden">
+              <label htmlFor="brief-website">Website</label>
+              <input id="brief-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
             </div>
 
             <button

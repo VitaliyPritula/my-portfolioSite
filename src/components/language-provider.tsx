@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import { copy, type Copy, type Lang } from "@/lib/content";
 
 type LanguageContextValue = {
@@ -23,12 +24,16 @@ const readStoredLang = (): Lang | null => {
 };
 
 export const LanguageProvider = ({ children }: { children: ReactNode }) => {
-  const [lang, setLangState] = useState<Lang>("uk");
+  // /en is always English; the root path follows the visitor's saved choice.
+  const pathname = usePathname();
+  const isEnglishPath = pathname === "/en" || pathname.startsWith("/en/");
+  const [lang, setLangState] = useState<Lang>(isEnglishPath ? "en" : "uk");
 
   useEffect(() => {
+    if (isEnglishPath) return;
     const stored = readStoredLang();
     if (stored) setLangState(stored);
-  }, []);
+  }, [isEnglishPath]);
 
   useEffect(() => {
     document.documentElement.lang = lang;

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { LanguageProvider } from "@/components/language-provider";
+import { Analytics } from "@vercel/analytics/next";
+import { LanguageProvider } from "@/src/components/language-provider";
 import { siteDescription, siteName, siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -25,6 +26,7 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: "/",
+    languages: { "uk-UA": "/", "en-US": "/en" },
   },
   robots: {
     index: true,
@@ -51,6 +53,7 @@ const RootLayout = ({ children }: { children: ReactNode }) => (
   <html lang="uk">
     <body>
       <LanguageProvider>{children}</LanguageProvider>
+      <Analytics />
     </body>
   </html>
 );

@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useLanguage } from "@/components/language-provider";
 import type { Lang } from "@/lib/content";
+import { useLanguage } from "@/src/components/language-provider";
+import { useEffect, useState } from "react";
 
 const LANGS: Lang[] = ["uk", "en"];
 
@@ -60,9 +60,8 @@ export const Header = () => {
                 type="button"
                 onClick={() => setLang(code)}
                 aria-pressed={lang === code}
-                className={`rounded-full px-3 py-1 uppercase transition-colors ${
-                  lang === code ? "bg-ink text-white" : "text-muted hover:text-ink"
-                }`}
+                className={`rounded-full px-3 py-1 uppercase transition-colors ${lang === code ? "bg-ink text-white" : "text-muted hover:text-ink"
+                  }`}
               >
                 {code === "uk" ? "UA" : "EN"}
               </button>
@@ -85,19 +84,16 @@ export const Header = () => {
           >
             <span className="relative h-4 w-5" aria-hidden="true">
               <span
-                className={`absolute left-0 top-[1px] h-0.5 w-5 rounded-full bg-current transition-transform ${
-                  menuOpen ? "translate-y-[6px] rotate-45" : ""
-                }`}
+                className={`absolute left-0 top-[1px] h-0.5 w-5 rounded-full bg-current transition-transform ${menuOpen ? "translate-y-[6px] rotate-45" : ""
+                  }`}
               />
               <span
-                className={`absolute left-0 top-[7px] h-0.5 w-5 rounded-full bg-current transition-opacity ${
-                  menuOpen ? "opacity-0" : ""
-                }`}
+                className={`absolute left-0 top-[7px] h-0.5 w-5 rounded-full bg-current transition-opacity ${menuOpen ? "opacity-0" : ""
+                  }`}
               />
               <span
-                className={`absolute left-0 top-[13px] h-0.5 w-5 rounded-full bg-current transition-transform ${
-                  menuOpen ? "-translate-y-[6px] -rotate-45" : ""
-                }`}
+                className={`absolute left-0 top-[13px] h-0.5 w-5 rounded-full bg-current transition-transform ${menuOpen ? "-translate-y-[6px] -rotate-45" : ""
+                  }`}
               />
             </span>
           </button>
@@ -107,9 +103,8 @@ export const Header = () => {
       <nav
         id="mobile-menu"
         aria-label="Мобільна навігація"
-        className={`border-t border-line bg-surface px-5 md:hidden ${
-          menuOpen ? "block" : "hidden"
-        }`}
+        className={`border-t border-line bg-surface px-5 md:hidden ${menuOpen ? "block" : "hidden"
+          }`}
       >
         <div className="mx-auto flex max-w-6xl flex-col py-3">
           {links.map((link) => (

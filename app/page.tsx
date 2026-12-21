@@ -1,13 +1,15 @@
-import { Contact } from "@/components/contact";
-import { Faq } from "@/components/faq";
-import { Footer } from "@/components/footer";
-import { Header } from "@/components/header";
-import { Hero } from "@/components/hero";
-import { Process } from "@/components/process";
-import { Services } from "@/components/services";
-import { Testimonials } from "@/components/testimonials";
-import { Why } from "@/components/why";
-import { Work } from "@/components/work";
+import { Contact } from "@/src/components/contact";
+import { Faq } from "@/src/components/faq";
+import { Footer } from "@/src/components/footer";
+import { Header } from "@/src/components/header";
+import { Hero } from "@/src/components/hero";
+import { MobileCta } from "@/src/components/mobile-cta";
+import { NotFor } from "@/src/components/not-for";
+import { Process } from "@/src/components/process";
+import { Services } from "@/src/components/services";
+import { Testimonials } from "@/src/components/testimonials";
+import { Why } from "@/src/components/why";
+import { Work } from "@/src/components/work";
 import { contacts } from "@/lib/content";
 import { siteDescription, siteName, siteUrl } from "@/lib/site";
 
@@ -41,6 +43,30 @@ const structuredData = {
       url: siteUrl,
       provider: { "@id": `${siteUrl}/#person` },
       areaServed: ["UA", "Worldwide"],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Послуги",
+        itemListElement: [
+          {
+            "@type": "Offer",
+            name: "Лендінг або сайт-візитка",
+            priceCurrency: "UAH",
+            priceSpecification: { "@type": "PriceSpecification", minPrice: 8000, priceCurrency: "UAH" },
+          },
+          {
+            "@type": "Offer",
+            name: "Інтернет-магазин",
+            priceCurrency: "UAH",
+            priceSpecification: { "@type": "PriceSpecification", minPrice: 35000, priceCurrency: "UAH" },
+          },
+          {
+            "@type": "Offer",
+            name: "Вебзастосунок або дашборд",
+            priceCurrency: "UAH",
+            priceSpecification: { "@type": "PriceSpecification", minPrice: 40000, priceCurrency: "UAH" },
+          },
+        ],
+      },
       serviceType: [
         "Розробка лендінгів",
         "Розробка інтернет-магазинів",
@@ -61,6 +87,7 @@ const Page = () => (
     <main>
       <Hero />
       <Services />
+      <NotFor />
       <Why />
       <Work />
       <Process />
@@ -69,6 +96,7 @@ const Page = () => (
     </main>
     <Contact />
     <Footer />
+    <MobileCta />
   </>
 );
 

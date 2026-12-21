@@ -1,7 +1,7 @@
 "use client";
 
-import { useLanguage } from "@/components/language-provider";
-import { Section } from "@/components/section";
+import { Section } from "@/src/components/section";
+import { useLanguage } from "@/src/components/language-provider";
 
 export const Testimonials = () => {
   const { t } = useLanguage();

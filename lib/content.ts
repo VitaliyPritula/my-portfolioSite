@@ -7,7 +7,7 @@ export const contacts = {
   linkedin: "https://www.linkedin.com/in/vitaliiprytula",
 } as const;
 
-type Service = { title: string; forWhom: string; you: string[] };
+type Service = { title: string; price: string; forWhom: string; you: string[] };
 type Project = {
   name: string;
   kind: string;
@@ -18,6 +18,24 @@ type Project = {
   repo?: string;
   image?: string;
 };
+const projectAssets = {
+  svarock: {
+    image: "/projects/svarock.png",
+    demo: "https://swarock-shop.vercel.app/",
+  },
+  vinDecoder: {
+    image: "/projects/vin-decoder.png",
+    demo: "https://vin-decoder-kappa.vercel.app",
+  },
+  everythingMoves: {
+    image: "/projects/everything-moves.png",
+    demo: "https://baza-everything-can-move.vercel.app/",
+  },
+  stockPlatform: {
+    image: "/projects/stock-platform.png",
+    demo: "https://stock-platform-kappa-nine.vercel.app/",
+  },
+} satisfies Record<string, Pick<Project, "image" | "demo">>;
 type Step = { title: string; text: string };
 type Faq = { q: string; a: string };
 type Testimonial = { quote: string; author: string; role: string };
@@ -39,18 +57,25 @@ export type Copy = {
   process: { title: string; items: Step[] };
   testimonials: { title: string; items: Testimonial[] };
   faq: { title: string; items: Faq[] };
+  notFor: { title: string; items: string[] };
   contact: {
     title: string;
     text: string;
     email: string;
     telegram: string;
     note: string;
+    privacy: string;
+    stack: string[];
+    start: { title: string; items: string[] };
     form: {
       title: string;
       name: string;
       type: string;
       details: string;
       deadline: string;
+      budget: string;
+      budgetOptions: string[];
+      auditOption: string;
       placeholders: { name: string; details: string; deadline: string; contact: string };
       submit: string;
       hint: string;
@@ -95,6 +120,7 @@ export const copy: Record<Lang, Copy> = {
       items: [
         {
           title: "Лендінг або сайт-візитка",
+          price: "від 8 000 грн",
           forWhom: "Для послуг, подій, малого бізнесу й запуску нового продукту.",
           you: [
             "Чітка структура: що ви пропонуєте і що робити клієнту далі",
@@ -104,6 +130,7 @@ export const copy: Record<Lang, Copy> = {
         },
         {
           title: "Інтернет-магазин",
+          price: "від 35 000 грн",
           forWhom: "Для тих, кому тісно в конструкторі або потрібна своя логіка.",
           you: [
             "Каталог, пошук, кошик, особистий кабінет",
@@ -113,6 +140,7 @@ export const copy: Record<Lang, Copy> = {
         },
         {
           title: "Вебзастосунок або дашборд",
+          price: "від 40 000 грн",
           forWhom: "Для внутрішніх інструментів, CRM, панелей з даними, MVP.",
           you: [
             "Інтерфейс, у якому зручно працювати щодня",
@@ -122,6 +150,7 @@ export const copy: Record<Lang, Copy> = {
         },
         {
           title: "Оновлення або міграція сайту",
+          price: "від 600 грн/год або від 15 000 грн за пакет",
           forWhom: "Для сайтів, що повільні, плутані або зібрані «на швидку руку».",
           you: [
             "Аудит коду й список того, що варто змінити",
@@ -162,6 +191,7 @@ export const copy: Record<Lang, Copy> = {
           result:
             "Перенесено на Next.js: двомовний інтерфейс, каталог за категоріями, пошук, база даних на Supabase.",
           stack: ["Next.js", "TypeScript", "Tailwind", "next-intl", "Supabase"],
+          ...projectAssets.svarock,
         },
         {
           name: "VIN Decoder",
@@ -171,17 +201,17 @@ export const copy: Record<Lang, Copy> = {
           result:
             "Валідація коду, результат розшифровки, обробка помилок API, історія трьох останніх запитів. Адаптивний від 420 до 1440 px.",
           stack: ["React", "TypeScript", "NHTSA API"],
-          demo: "https://vin-decoder-kappa.vercel.app",
-          repo: "https://github.com/VitaliyPritula/VIN-DECODER",
+          ...projectAssets.vinDecoder,
         },
         {
-          name: "Pracyuemo Razom",
-          kind: "Чат-застосунок",
+          name: "Все що рухається",
+          kind: "Сайт з анімціями",
           problem:
-            "Дані зберігались у локальному JSON-файлі, що не працює на Vercel через файлову систему лише для читання.",
+            "Для сайту з акцентом на рух та візуальний ефект недостатньо звичайної статичної верстки.",
           result:
-            "Перенесення сховища на Supabase і налаштування середовища, щоб застосунок стабільно працював у проді.",
-          stack: ["Next.js", "TypeScript", "Supabase", "Vercel"],
+            "Створено адаптивний інтерфейс із узгодженими анімаціями, плавними переходами та акцентом на глибину сцени.",
+          stack: ["Next.js", "TypeScript", "animation", "Vercel"],
+          ...projectAssets.everythingMoves,
         },
         {
           name: "Платформа стоків",
@@ -190,7 +220,8 @@ export const copy: Record<Lang, Copy> = {
             "Потрібен каталог дизайн-матеріалів із навчальним треком і елементами гейміфікації.",
           result:
             "Каркас фронтенду: каталог, сторінка матеріалу, структура під навчальний трек.",
-          stack: ["Next.js", "TypeScript", "Tailwind v4"],
+          stack: ["Next.js", "TypeScript", "Supabase", "Tailwind v4"],
+          ...projectAssets.stockPlatform,
         },
       ],
     },
@@ -211,7 +242,31 @@ export const copy: Record<Lang, Copy> = {
         },
       ],
     },
-    testimonials: { title: "Відгуки", items: [] },
+    testimonials: {
+      title: "Відгуки",
+      items: [
+        {
+          quote:
+            "Віталій долучився до розробки соціальних проєктів як волонтер-фронтенд розробник і поступово підвищував рівень складності проєктів. Брав участь у розробці лендінгу військового збору, складного сайту з реєстрацією користувача і проєкту з CRM системою. Наполегливо і правильно опановує інформацію, буде впевненим фахівцем в будь-якій компанії. Відповідальний, команду не підводив. Знає процес розробки, вивчає нові бібліотеки. Рекомендовано для роботи, з задоволенням буду слідкувати за його кар`єрою.",
+          author: "Olha Ivanova",
+          role: "Founder, Baza Educat · Baza Skill",
+        },
+        {
+          quote:
+            "Я мала нагоду працювати з Віталієм на волонтерських проєктах, де він виконував роль тім ліда та фронтенд розробника. Віталій зарекомендував себе як відповідальний і професійний спеціаліст, який доводить всі процеси до кінця. Крім того, він завжди відкритий до нових ідей і готовий допомогти у вирішенні проблем в команді. Співпраця з Віталієм комфортна і чітка, і я впевнена, що він стане цінним активом для будь-якого проєкту чи організації.",
+          author: "Natalia Mahera",
+          role: "Frontend developer",
+        },
+      ],
+    },
+    notFor: {
+      title: "Для кого я не працюю",
+      items: [
+        "Проєкти, де ще не визначено, що має змінитися для бізнесу після запуску",
+        "Задачі «зробити за день» без обговорення обсягу і термінів",
+        "Копіювання чужого дизайну без права на його використання",
+      ],
+    },
     faq: {
       title: "Часті питання",
       items: [
@@ -235,6 +290,18 @@ export const copy: Record<Lang, Copy> = {
           q: "Працюєте з готовими сайтами?",
           a: "Так. Можу оновити дизайн, пришвидшити сайт або перенести його на Next.js.",
         },
+        {
+          q: "Чи можна дешевше?",
+          a: "Так, найпростіше зменшити обсяг. Наприклад, почати з лендінгу, а магазин додати пізніше. Скажіть свій бюджет, і я підкажу, що реально зробити за нього.",
+        },
+        {
+          q: "Чи входить SEO у розробку?",
+          a: "Базове технічне SEO входить: мета-теги, адаптивність, швидке завантаження, карта сайту. Тексти, ключові слова і просування обговорюємо окремо.",
+        },
+        {
+          q: "Що буде після моєї заявки?",
+          a: "Я відповім протягом доби з уточненнями або оцінкою. Після погодження надішлю письмово план сторінок, обсяг і терміни.",
+        },
       ],
     },
     contact: {
@@ -243,12 +310,31 @@ export const copy: Record<Lang, Copy> = {
       email: "Написати на пошту",
       telegram: "Написати в Telegram",
       note: "Зазвичай відповідаю протягом доби.",
+      privacy: "Політика конфіденційності",
+      stack: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Supabase"],
+      start: {
+        title: "Що ви отримуєте на старті",
+        items: [
+          "План сторінок і структуру до початку роботи",
+          "Узгоджений обсяг робіт письмово",
+          "Орієнтовні терміни",
+          "Базове технічне SEO у розробці",
+        ],
+      },
       form: {
         title: "Або коротка заявка",
         name: "Ваше імʼя",
         type: "Що потрібно",
         details: "Опишіть задачу",
         deadline: "Бажаний термін",
+        budget: "Бюджет",
+        auditOption: "Безкоштовний аудит сайту",
+        budgetOptions: [
+          "Поки не знаю",
+          "8 000–25 000 грн: лендінг або сайт-візитка",
+          "35 000–90 000 грн: інтернет-магазин",
+          "40 000–120 000 грн: вебзастосунок або дашборд",
+        ],
         placeholders: {
           name: "Як до вас звертатись",
           details: "Що за бізнес, що хочете отримати, що вже є",
@@ -302,6 +388,7 @@ export const copy: Record<Lang, Copy> = {
       items: [
         {
           title: "Landing page or business-card site",
+          price: "from 8,000 UAH",
           forWhom: "For services, events, small businesses and new product launches.",
           you: [
             "A clear structure: what you offer and what the visitor should do next",
@@ -311,6 +398,7 @@ export const copy: Record<Lang, Copy> = {
         },
         {
           title: "Online store on Next.js",
+          price: "from 35,000 UAH",
           forWhom: "For those who outgrew a site builder or need custom logic.",
           you: [
             "Catalog, search, cart, user account",
@@ -320,6 +408,7 @@ export const copy: Record<Lang, Copy> = {
         },
         {
           title: "Web app or dashboard",
+          price: "from 40,000 UAH",
           forWhom: "For internal tools, CRMs, data panels and MVPs.",
           you: [
             "An interface that is comfortable to use every day",
@@ -329,6 +418,7 @@ export const copy: Record<Lang, Copy> = {
         },
         {
           title: "Site refresh or migration",
+          price: "from 600 UAH/hour or from 15,000 UAH per package",
           forWhom: "For sites that are slow, confusing or built in a hurry.",
           you: [
             "A code audit and a list of what is worth changing",
@@ -369,6 +459,7 @@ export const copy: Record<Lang, Copy> = {
           result:
             "Migrated to Next.js: bilingual interface, category catalog, search, Supabase database.",
           stack: ["Next.js", "TypeScript", "Tailwind", "next-intl", "Supabase"],
+          ...projectAssets.svarock,
         },
         {
           name: "VIN Decoder",
@@ -377,26 +468,27 @@ export const copy: Record<Lang, Copy> = {
           result:
             "VIN validation, decoded result, API error handling, history of the last three lookups. Responsive from 420 to 1440 px.",
           stack: ["React", "TypeScript", "NHTSA API"],
-          demo: "https://vin-decoder-kappa.vercel.app",
-          repo: "https://github.com/VitaliyPritula/VIN-DECODER",
+          ...projectAssets.vinDecoder,
         },
         {
-          name: "Pracyuemo Razom",
-          kind: "Chat app",
+          name: "Everything That Moves",
+          kind: "Animated website",
           problem:
-            "Data lived in a local JSON file, which breaks on Vercel because its filesystem is read-only.",
+            "A website centered on motion and visual effects needs more than a conventional static layout.",
           result:
-            "Moved storage to Supabase and fixed the environment setup so the app runs reliably in production.",
-          stack: ["Next.js", "TypeScript", "Supabase", "Vercel"],
+            "Created a responsive interface with coordinated animations, smooth transitions and a strong sense of depth.",
+          stack: ["Next.js", "TypeScript", "Animation", "Vercel"],
+          ...projectAssets.everythingMoves,
         },
         {
           name: "Stock content platform",
           kind: "Client MVP",
           problem:
-            "A catalog of design materials with an education track and gamification elements.",
+            "A catalog of design assets with a learning track and gamification features was needed.",
           result:
-            "Frontend foundation: catalog, item page, structure ready for the education track.",
-          stack: ["Next.js", "TypeScript", "Tailwind v4"],
+            "Built the frontend foundation: an asset catalog, detail page and structure for the learning track.",
+          stack: ["Next.js", "TypeScript", "Supabase", "Tailwind v4"],
+          ...projectAssets.stockPlatform,
         },
       ],
     },
@@ -417,7 +509,31 @@ export const copy: Record<Lang, Copy> = {
         },
       ],
     },
-    testimonials: { title: "Testimonials", items: [] },
+    testimonials: {
+      title: "Testimonials",
+      items: [
+        {
+          quote:
+            "Віталій долучився до розробки соціальних проєктів як волонтер-фронтенд розробник і поступово підвищував рівень складності проєктів. Брав участь у розробці лендінгу військового збору, складного сайту з реєстрацією користувача і проєкту з CRM системою. Наполегливо і правильно опановує інформацію, буде впевненим фахівцем в будь-якій компанії. Відповідальний, команду не підводив. Знає процес розробки, вивчає нові бібліотеки. Рекомендовано для роботи, з задоволенням буду слідкувати за його кар`єрою.",
+          author: "Olha Ivanova",
+          role: "Founder, Baza Educat · Baza Skill",
+        },
+        {
+          quote:
+            "Я мала нагоду працювати з Віталієм на волонтерських проєктах, де він виконував роль тім ліда та фронтенд розробника. Віталій зарекомендував себе як відповідальний і професійний спеціаліст, який доводить всі процеси до кінця. Крім того, він завжди відкритий до нових ідей і готовий допомогти у вирішенні проблем в команді. Співпраця з Віталієм комфортна і чітка, і я впевнена, що він стане цінним активом для будь-якого проєкту чи організації.",
+          author: "Natalia Mahera",
+          role: "Frontend developer",
+        },
+      ],
+    },
+    notFor: {
+      title: "Who I don't work with",
+      items: [
+        "Projects where the business goal after launch is still undefined",
+        "\"Build it in a day\" requests without agreeing on scope and timeline",
+        "Copying someone else's design without the rights to use it",
+      ],
+    },
     faq: {
       title: "FAQ",
       items: [
@@ -441,6 +557,18 @@ export const copy: Record<Lang, Copy> = {
           q: "Do you work with existing sites?",
           a: "Yes. I can refresh the design, speed the site up or migrate it to Next.js.",
         },
+        {
+          q: "Can I get a cheaper option?",
+          a: "Yes, the simplest lever is scope. For example, start with a landing page and add the store later. Tell me your budget and I'll say what is realistic for it.",
+        },
+        {
+          q: "Is SEO included in development?",
+          a: "Basic technical SEO is included: meta tags, responsive layout, fast loading, sitemap. Copywriting, keywords and promotion are discussed separately.",
+        },
+        {
+          q: "What happens after my request?",
+          a: "I reply within a day with questions or an estimate. Once we agree, I send a written page plan, scope and timeline.",
+        },
       ],
     },
     contact: {
@@ -449,12 +577,31 @@ export const copy: Record<Lang, Copy> = {
       email: "Write by email",
       telegram: "Write on Telegram",
       note: "I usually reply within a day.",
+      privacy: "Privacy policy",
+      stack: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Supabase"],
+      start: {
+        title: "What you get at the start",
+        items: [
+          "A page plan and structure before work begins",
+          "Agreed scope in writing",
+          "An approximate timeline",
+          "Basic technical SEO built in",
+        ],
+      },
       form: {
         title: "Or send a short brief",
         name: "Your name",
         type: "What you need",
         details: "Describe the task",
         deadline: "Preferred deadline",
+        budget: "Budget",
+        auditOption: "Free website audit",
+        budgetOptions: [
+          "Not sure yet",
+          "8,000–25,000 UAH: landing page or business-card site",
+          "35,000–90,000 UAH: online store",
+          "40,000–120,000 UAH: web app or dashboard",
+        ],
         placeholders: {
           name: "How should I address you",
           details: "What the business is, what you want to get, what already exists",
