@@ -1,0 +1,482 @@
+export type Lang = "uk" | "en";
+
+export const contacts = {
+  email: "pritula.vitaly94@gmail.com",
+  telegram: "https://t.me/vitaliy_pritula",
+  github: "https://github.com/VitaliyPritula",
+  linkedin: "https://www.linkedin.com/in/vitaliiprytula",
+} as const;
+
+type Service = { title: string; forWhom: string; you: string[] };
+type Project = {
+  name: string;
+  kind: string;
+  problem: string;
+  result: string;
+  stack: string[];
+  demo?: string;
+  repo?: string;
+  image?: string;
+};
+type Step = { title: string; text: string };
+type Faq = { q: string; a: string };
+type Testimonial = { quote: string; author: string; role: string };
+
+export type Copy = {
+  nav: { services: string; work: string; process: string; faq: string; contact: string };
+  cta: string;
+  hero: {
+    eyebrow: string;
+    title: string;
+    text: string;
+    primary: string;
+    secondary: string;
+    facts: { value: string; label: string }[];
+  };
+  services: { title: string; lead: string; items: Service[]; youGet: string; forWhom: string };
+  why: { title: string; items: Step[] };
+  work: { title: string; lead: string; demo: string; code: string; items: Project[] };
+  process: { title: string; items: Step[] };
+  testimonials: { title: string; items: Testimonial[] };
+  faq: { title: string; items: Faq[] };
+  contact: {
+    title: string;
+    text: string;
+    email: string;
+    telegram: string;
+    note: string;
+    form: {
+      title: string;
+      name: string;
+      type: string;
+      details: string;
+      deadline: string;
+      placeholders: { name: string; details: string; deadline: string; contact: string };
+      submit: string;
+      hint: string;
+      subject: string;
+      bodyIntro: string;
+      labels: { name: string; type: string; details: string; deadline: string; contact: string };
+      copied: string;
+      sent: string;
+      error: string;
+    };
+  };
+  footer: string;
+};
+
+export const copy: Record<Lang, Copy> = {
+  uk: {
+    nav: {
+      services: "Послуги",
+      work: "Роботи",
+      process: "Процес",
+      faq: "Питання",
+      contact: "Контакти",
+    },
+    cta: "Обговорити проєкт",
+    hero: {
+      eyebrow: "Віталій Притула · фронтенд-розробник",
+      title: "Сайти та вебзастосунки, які працюють на ваш бізнес",
+      text: "Роблю лендінги, інтернет-магазини й вебзастосунки на React та Next.js. Беру на себе весь шлях: від структури сторінок до запуску. Пояснюю прості словами, домовленості фіксую письмово.",
+      primary: "Обговорити проєкт",
+      secondary: "Подивитись роботи",
+      facts: [
+        { value: "з 2022", label: "працюю з клієнтами" },
+        { value: "Next.js · TypeScript", label: "основний стек" },
+        { value: "UA / EN", label: "спілкуюсь українською та англійською" },
+      ],
+    },
+    services: {
+      title: "Чим можу бути корисним",
+      lead: "Чотири типи задач, з якими я працюю найчастіше. Не знаєте, що з цього вам потрібно, опишіть ситуацію, і я підкажу.",
+      youGet: "Ви отримуєте",
+      forWhom: "Для кого",
+      items: [
+        {
+          title: "Лендінг або сайт-візитка",
+          forWhom: "Для послуг, подій, малого бізнесу й запуску нового продукту.",
+          you: [
+            "Чітка структура: що ви пропонуєте і що робити клієнту далі",
+            "Швидке завантаження та адаптація під телефон",
+            "Форма заявки, яка приходить вам у Telegram або на пошту",
+          ],
+        },
+        {
+          title: "Інтернет-магазин",
+          forWhom: "Для тих, кому тісно в конструкторі або потрібна своя логіка.",
+          you: [
+            "Каталог, пошук, кошик, особистий кабінет",
+            "Підключення бази (Supabase), інтеграції з API",
+            "Дві мови інтерфейсу, якщо продаєте не лише в Україні",
+          ],
+        },
+        {
+          title: "Вебзастосунок або дашборд",
+          forWhom: "Для внутрішніх інструментів, CRM, панелей з даними, MVP.",
+          you: [
+            "Інтерфейс, у якому зручно працювати щодня",
+            "Типобезпечний код, який легко розвивати далі",
+            "Робочий MVP, який можна показати користувачам",
+          ],
+        },
+        {
+          title: "Оновлення або міграція сайту",
+          forWhom: "Для сайтів, що повільні, плутані або зібрані «на швидку руку».",
+          you: [
+            "Аудит коду й список того, що варто змінити",
+            "Перенесення на Next.js без втрати контенту",
+            "Чистіша структура, щоб далі правки були дешевші",
+          ],
+        },
+      ],
+    },
+    why: {
+      title: "Чому зі мною зручно",
+      items: [
+        {
+          title: "Результат, а не набір технологій",
+          text: "Спочатку з'ясовуємо, що має змінитися для вашого бізнесу після запуску, і вже під це обираємо рішення.",
+        },
+        {
+          title: "Усе письмово",
+          text: "Задачі, терміни й правки фіксуємо в тексті. Ви завжди бачите, що зроблено, що в роботі й що далі.",
+        },
+        {
+          title: "Досвід команди й ревʼю",
+          text: "Вів фронтенд у волонтерській організації: проводив код-рев'ю, наставляв молодших розробників. Пишу код, який зрозуміє наступна людина.",
+        },
+      ],
+    },
+    work: {
+      title: "Роботи",
+      lead: "Проєкти, де я відповідав за інтерфейс і за те, щоб він працював з реальними даними.",
+      demo: "Демо",
+      code: "Код",
+      items: [
+        {
+          name: "SVAROCK",
+          kind: "Інтернет-магазин рок-мерчу",
+          problem:
+            "Магазин був зібраний в конструкторі та мав обмеження в навігації й підтримці двох мов.",
+          result:
+            "Перенесено на Next.js: двомовний інтерфейс, каталог за категоріями, пошук, база даних на Supabase.",
+          stack: ["Next.js", "TypeScript", "Tailwind", "next-intl", "Supabase"],
+        },
+        {
+          name: "VIN Decoder",
+          kind: "Вебзастосунок",
+          problem:
+            "Потрібно швидко перевіряти VIN-код автомобіля й бачити зрозумілу розшифровку.",
+          result:
+            "Валідація коду, результат розшифровки, обробка помилок API, історія трьох останніх запитів. Адаптивний від 420 до 1440 px.",
+          stack: ["React", "TypeScript", "NHTSA API"],
+          demo: "https://vin-decoder-kappa.vercel.app",
+          repo: "https://github.com/VitaliyPritula/VIN-DECODER",
+        },
+        {
+          name: "Pracyuemo Razom",
+          kind: "Чат-застосунок",
+          problem:
+            "Дані зберігались у локальному JSON-файлі, що не працює на Vercel через файлову систему лише для читання.",
+          result:
+            "Перенесення сховища на Supabase і налаштування середовища, щоб застосунок стабільно працював у проді.",
+          stack: ["Next.js", "TypeScript", "Supabase", "Vercel"],
+        },
+        {
+          name: "Платформа стоків",
+          kind: "MVP для клієнта",
+          problem:
+            "Потрібен каталог дизайн-матеріалів із навчальним треком і елементами гейміфікації.",
+          result:
+            "Каркас фронтенду: каталог, сторінка матеріалу, структура під навчальний трек.",
+          stack: ["Next.js", "TypeScript", "Tailwind v4"],
+        },
+      ],
+    },
+    process: {
+      title: "Як ми працюємо",
+      items: [
+        {
+          title: "1. Бриф і оцінка",
+          text: "Ви описуєте задачу, я ставлю уточнювальні питання й повертаюсь з планом, термінами та вартістю.",
+        },
+        {
+          title: "2. Дизайн і розробка",
+          text: "Роблю по етапах і показую проміжний результат, щоб правки були на ранньому етапі, а не в кінці.",
+        },
+        {
+          title: "3. Запуск і підтримка",
+          text: "Розгортаю на хостингу, перевіряю на різних пристроях, передаю доступи й залишаюсь на звʼязку.",
+        },
+      ],
+    },
+    testimonials: { title: "Відгуки", items: [] },
+    faq: {
+      title: "Часті питання",
+      items: [
+        {
+          q: "Скільки це коштує?",
+          a: "Залежить від обсягу. Після короткого опису задачі я називаю ціну й терміни до початку роботи, без прихованих доплат.",
+        },
+        {
+          q: "Як відбувається спілкування?",
+          a: "Переважно письмово: Telegram або пошта. Так нічого не губиться, і в обох сторін є запис домовленостей. Якщо потрібна розмова, можна й голосом.",
+        },
+        {
+          q: "Чи можна змінити задачу під час роботи?",
+          a: "Так. Якщо зміни виходять за домовлений обсяг, я окремо пишу, як це вплине на терміни й вартість, і ми вирішуємо разом.",
+        },
+        {
+          q: "Що буде після запуску?",
+          a: "Ви отримуєте код, доступи й короткі інструкції. За потреби допомагаю з правками та розвитком проєкту.",
+        },
+        {
+          q: "Працюєте з готовими сайтами?",
+          a: "Так. Можу оновити дизайн, пришвидшити сайт або перенести його на Next.js.",
+        },
+      ],
+    },
+    contact: {
+      title: "Обговоримо ваш проєкт?",
+      text: "Напишіть кілька речень про задачу: що за бізнес, що хочете отримати й до якого терміну. Я відповім з уточненнями або одразу з оцінкою.",
+      email: "Написати на пошту",
+      telegram: "Написати в Telegram",
+      note: "Зазвичай відповідаю протягом доби.",
+      form: {
+        title: "Або коротка заявка",
+        name: "Ваше імʼя",
+        type: "Що потрібно",
+        details: "Опишіть задачу",
+        deadline: "Бажаний термін",
+        placeholders: {
+          name: "Як до вас звертатись",
+          details: "Що за бізнес, що хочете отримати, що вже є",
+          deadline: "Наприклад: до кінця місяця",
+          contact: "Email або Telegram-нік, щоб я міг відповісти",
+        },
+        submit: "Надіслати заявку",
+        hint: "Заявка буде надіслана на пошту pritula.vitaly94@gmail.com.",
+        copied: "Текст скопійовано.",
+        sent: "Заявку успішно надіслано на пошту.",
+        error: "Не вдалося надіслати заявку. Спробуйте ще раз або напишіть на пошту.",
+        subject: "Заявка з сайту",
+        bodyIntro: "Вітаю! Хочу обговорити проєкт.",
+        labels: {
+          name: "Імʼя",
+          type: "Тип задачі",
+          details: "Опис",
+          deadline: "Термін",
+          contact: "Email або Telegram",
+        },
+      },
+    },
+    footer: "Віталій Притула · фронтенд-розробник",
+  },
+  en: {
+    nav: {
+      services: "Services",
+      work: "Work",
+      process: "Process",
+      faq: "FAQ",
+      contact: "Contact",
+    },
+    cta: "Discuss a project",
+    hero: {
+      eyebrow: "Vitalii Prytula · frontend developer",
+      title: "Websites and web apps that work for your business",
+      text: "I build landing pages, online stores and web apps with React and Next.js. I take care of the whole path from page structure to launch, explain things in plain words and keep every agreement in writing.",
+      primary: "Discuss a project",
+      secondary: "See my work",
+      facts: [
+        { value: "since 2022", label: "working with clients" },
+        { value: "Next.js · TypeScript", label: "main stack" },
+        { value: "UA / EN", label: "Ukrainian and English" },
+      ],
+    },
+    services: {
+      title: "How I can help",
+      lead: "Four kinds of work I do most often. Not sure which one you need? Describe the situation and I'll point you in the right direction.",
+      youGet: "You get",
+      forWhom: "Who it's for",
+      items: [
+        {
+          title: "Landing page or business-card site",
+          forWhom: "For services, events, small businesses and new product launches.",
+          you: [
+            "A clear structure: what you offer and what the visitor should do next",
+            "Fast loading and a mobile-first layout",
+            "A request form that lands in your Telegram or inbox",
+          ],
+        },
+        {
+          title: "Online store on Next.js",
+          forWhom: "For those who outgrew a site builder or need custom logic.",
+          you: [
+            "Catalog, search, cart, user account",
+            "Database (Supabase) and API integrations",
+            "Two interface languages if you sell beyond Ukraine",
+          ],
+        },
+        {
+          title: "Web app or dashboard",
+          forWhom: "For internal tools, CRMs, data panels and MVPs.",
+          you: [
+            "An interface that is comfortable to use every day",
+            "Type-safe code that is easy to extend",
+            "A working MVP you can put in front of users",
+          ],
+        },
+        {
+          title: "Site refresh or migration",
+          forWhom: "For sites that are slow, confusing or built in a hurry.",
+          you: [
+            "A code audit and a list of what is worth changing",
+            "Migration to Next.js without losing content",
+            "A cleaner structure so future changes cost less",
+          ],
+        },
+      ],
+    },
+    why: {
+      title: "Why it's easy to work with me",
+      items: [
+        {
+          title: "Outcome over tech list",
+          text: "First we define what should change for your business after launch, then we pick the solution.",
+        },
+        {
+          title: "Everything in writing",
+          text: "Tasks, deadlines and changes are written down. You always see what is done, what is in progress and what is next.",
+        },
+        {
+          title: "Team and review experience",
+          text: "I led frontend at a volunteer organization: ran code reviews and mentored junior developers. I write code the next person can read.",
+        },
+      ],
+    },
+    work: {
+      title: "Work",
+      lead: "Projects where I was responsible for the interface and for making it work with real data.",
+      demo: "Demo",
+      code: "Code",
+      items: [
+        {
+          name: "SVAROCK",
+          kind: "Rock merch online store",
+          problem:
+            "The store was built in a site builder and was limited in navigation and two-language support.",
+          result:
+            "Migrated to Next.js: bilingual interface, category catalog, search, Supabase database.",
+          stack: ["Next.js", "TypeScript", "Tailwind", "next-intl", "Supabase"],
+        },
+        {
+          name: "VIN Decoder",
+          kind: "Web app",
+          problem: "Users need to check a vehicle VIN quickly and get a readable breakdown.",
+          result:
+            "VIN validation, decoded result, API error handling, history of the last three lookups. Responsive from 420 to 1440 px.",
+          stack: ["React", "TypeScript", "NHTSA API"],
+          demo: "https://vin-decoder-kappa.vercel.app",
+          repo: "https://github.com/VitaliyPritula/VIN-DECODER",
+        },
+        {
+          name: "Pracyuemo Razom",
+          kind: "Chat app",
+          problem:
+            "Data lived in a local JSON file, which breaks on Vercel because its filesystem is read-only.",
+          result:
+            "Moved storage to Supabase and fixed the environment setup so the app runs reliably in production.",
+          stack: ["Next.js", "TypeScript", "Supabase", "Vercel"],
+        },
+        {
+          name: "Stock content platform",
+          kind: "Client MVP",
+          problem:
+            "A catalog of design materials with an education track and gamification elements.",
+          result:
+            "Frontend foundation: catalog, item page, structure ready for the education track.",
+          stack: ["Next.js", "TypeScript", "Tailwind v4"],
+        },
+      ],
+    },
+    process: {
+      title: "How we work",
+      items: [
+        {
+          title: "1. Brief and estimate",
+          text: "You describe the task, I ask clarifying questions and come back with a plan, timeline and price.",
+        },
+        {
+          title: "2. Design and development",
+          text: "I work in stages and show interim results so changes happen early, not at the end.",
+        },
+        {
+          title: "3. Launch and support",
+          text: "I deploy, test on different devices, hand over access and stay in touch.",
+        },
+      ],
+    },
+    testimonials: { title: "Testimonials", items: [] },
+    faq: {
+      title: "FAQ",
+      items: [
+        {
+          q: "How much does it cost?",
+          a: "It depends on scope. After a short description of the task I give you a price and timeline before work starts, with no hidden extras.",
+        },
+        {
+          q: "How do we communicate?",
+          a: "Mostly in writing: Telegram or email. Nothing gets lost and both sides have a record of what was agreed. A call is possible when needed.",
+        },
+        {
+          q: "Can the scope change mid-project?",
+          a: "Yes. If a change goes beyond what we agreed, I write down how it affects timeline and cost and we decide together.",
+        },
+        {
+          q: "What happens after launch?",
+          a: "You receive the code, access and short instructions. I can help with changes and further development if needed.",
+        },
+        {
+          q: "Do you work with existing sites?",
+          a: "Yes. I can refresh the design, speed the site up or migrate it to Next.js.",
+        },
+      ],
+    },
+    contact: {
+      title: "Let's discuss your project",
+      text: "Send a few sentences about the task: what the business is, what you want to get and by when. I'll reply with questions or straight away with an estimate.",
+      email: "Write by email",
+      telegram: "Write on Telegram",
+      note: "I usually reply within a day.",
+      form: {
+        title: "Or send a short brief",
+        name: "Your name",
+        type: "What you need",
+        details: "Describe the task",
+        deadline: "Preferred deadline",
+        placeholders: {
+          name: "How should I address you",
+          details: "What the business is, what you want to get, what already exists",
+          deadline: "For example: by the end of the month",
+          contact: "Email or Telegram handle so I can reply",
+        },
+        submit: "Send brief",
+        hint: "The brief will be sent to pritula.vitaly94@gmail.com.",
+        copied: "Brief copied.",
+        sent: "The brief was sent successfully.",
+        error: "Couldn't send the brief. Please try again or write by email.",
+        subject: "Project request from the website",
+        bodyIntro: "Hi! I'd like to discuss a project.",
+        labels: {
+          name: "Name",
+          type: "Task type",
+          details: "Description",
+          deadline: "Deadline",
+          contact: "Email or Telegram",
+        },
+      },
+    },
+    footer: "Vitalii Prytula · frontend developer",
+  },
+};
