@@ -5,7 +5,7 @@ import { LanguageProvider } from "@/src/components/language-provider";
 import { siteDescription, siteName, siteUrl } from "@/lib/site";
 import "./globals.css";
 
-const title = `${siteName} · фронтенд-розробник | Сайти та вебзастосунки на Next.js`;
+const title = `Сайти та вебзастосунки під задачу бізнесу · ${siteName} · фронтенд-розробник`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

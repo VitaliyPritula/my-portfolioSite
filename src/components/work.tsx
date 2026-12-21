@@ -88,7 +88,9 @@ export const Work = () => {
               <h3 className="mt-2 text-2xl font-semibold tracking-tight">{project.name}</h3>
 
               <p className="mt-4 text-sm leading-relaxed text-muted">{project.problem}</p>
-              <p className="mt-3 text-sm leading-relaxed">{project.result}</p>
+              <p className="mt-4 text-sm leading-relaxed">
+                <span className="font-medium text-ink">{t.work.outcome}:</span> {project.result}
+              </p>
 
               <ul className="mt-5 flex flex-wrap gap-2">
                 {project.stack.map((tech) => (

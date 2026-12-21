@@ -53,7 +53,7 @@ export type Copy = {
   };
   services: { title: string; lead: string; items: Service[]; youGet: string; forWhom: string };
   why: { title: string; items: Step[] };
-  work: { title: string; lead: string; demo: string; code: string; items: Project[] };
+  work: { title: string; lead: string; demo: string; code: string; outcome: string; items: Project[] };
   process: { title: string; items: Step[] };
   testimonials: { title: string; items: Testimonial[] };
   faq: { title: string; items: Faq[] };
@@ -102,9 +102,9 @@ export const copy: Record<Lang, Copy> = {
     cta: "Обговорити проєкт",
     hero: {
       eyebrow: "Віталій Притула · фронтенд-розробник",
-      title: "Сайти та вебзастосунки, які працюють на ваш бізнес",
-      text: "Роблю лендінги, інтернет-магазини й вебзастосунки на React та Next.js. Беру на себе весь шлях: від структури сторінок до запуску. Пояснюю прості словами, домовленості фіксую письмово.",
-      primary: "Обговорити проєкт",
+      title: "Сайт або вебзастосунок для конкретної задачі бізнесу",
+      text: "Створюю лендінги, інтернет-магазини й вебзастосунки на React та Next.js, які ваші клієнти можуть зрозуміти та використати без зайвих кроків. Спочатку фіксуємо мету й обсяг, потім показую прогрес і запускаємо готовий результат.",
+      primary: "Отримати оцінку проєкту",
       secondary: "Подивитись роботи",
       facts: [
         { value: "з 2022", label: "працюю з клієнтами" },
@@ -114,7 +114,7 @@ export const copy: Record<Lang, Copy> = {
     },
     services: {
       title: "Чим можу бути корисним",
-      lead: "Чотири типи задач, з якими я працюю найчастіше. Не знаєте, що з цього вам потрібно, опишіть ситуацію, і я підкажу.",
+      lead: "Починаємо з мети та поточного стану проєкту, а потім підбираємо формат і обсяг. Нижче — орієнтовні пакети та ціни «від».",
       youGet: "Ви отримуєте",
       forWhom: "Для кого",
       items: [
@@ -179,9 +179,10 @@ export const copy: Record<Lang, Copy> = {
     },
     work: {
       title: "Роботи",
-      lead: "Проєкти, де я відповідав за інтерфейс і за те, щоб він працював з реальними даними.",
+      lead: "Проєкти, де я відповідав за зрозумілий інтерфейс, реальні дані та готовність до подальшого розвитку.",
       demo: "Демо",
       code: "Код",
+      outcome: "Результат",
       items: [
         {
           name: "SVAROCK",
@@ -189,7 +190,7 @@ export const copy: Record<Lang, Copy> = {
           problem:
             "Магазин був зібраний в конструкторі та мав обмеження в навігації й підтримці двох мов.",
           result:
-            "Перенесено на Next.js: двомовний інтерфейс, каталог за категоріями, пошук, база даних на Supabase.",
+            "Магазин отримав зрозумілу навігацію, двомовний каталог і пошук замість обмежень конструкторів.",
           stack: ["Next.js", "TypeScript", "Tailwind", "next-intl", "Supabase"],
           ...projectAssets.svarock,
         },
@@ -199,7 +200,7 @@ export const copy: Record<Lang, Copy> = {
           problem:
             "Потрібно швидко перевіряти VIN-код автомобіля й бачити зрозумілу розшифровку.",
           result:
-            "Валідація коду, результат розшифровки, обробка помилок API, історія трьох останніх запитів. Адаптивний від 420 до 1440 px.",
+            "Користувач за кілька кроків перевіряє VIN, отримує читабельну розшифровку й бачить зрозумілу помилку замість технічної відповіді API.",
           stack: ["React", "TypeScript", "NHTSA API"],
           ...projectAssets.vinDecoder,
         },
@@ -209,7 +210,7 @@ export const copy: Record<Lang, Copy> = {
           problem:
             "Для сайту з акцентом на рух та візуальний ефект недостатньо звичайної статичної верстки.",
           result:
-            "Створено адаптивний інтерфейс із узгодженими анімаціями, плавними переходами та акцентом на глибину сцени.",
+            "Пояснення і контент залишились зрозумілими на телефоні та комп’ютері, а анімації підкреслюють сюжет без звичного статичного шаблону.",
           stack: ["Next.js", "TypeScript", "animation", "Vercel"],
           ...projectAssets.everythingMoves,
         },
@@ -219,7 +220,7 @@ export const copy: Record<Lang, Copy> = {
           problem:
             "Потрібен каталог дизайн-матеріалів із навчальним треком і елементами гейміфікації.",
           result:
-            "Каркас фронтенду: каталог, сторінка матеріалу, структура під навчальний трек.",
+            "Клієнт отримав перевірений каркас продукту: каталог, сторінку матеріалу та основу для навчального треку.",
           stack: ["Next.js", "TypeScript", "Supabase", "Tailwind v4"],
           ...projectAssets.stockPlatform,
         },
@@ -243,19 +244,19 @@ export const copy: Record<Lang, Copy> = {
       ],
     },
     testimonials: {
-      title: "Відгуки",
+      title: "Люди, з якими я працював",
       items: [
         {
           quote:
             "Віталій долучився до розробки соціальних проєктів як волонтер-фронтенд розробник і поступово підвищував рівень складності проєктів. Брав участь у розробці лендінгу військового збору, складного сайту з реєстрацією користувача і проєкту з CRM системою. Наполегливо і правильно опановує інформацію, буде впевненим фахівцем в будь-якій компанії. Відповідальний, команду не підводив. Знає процес розробки, вивчає нові бібліотеки. Рекомендовано для роботи, з задоволенням буду слідкувати за його кар`єрою.",
           author: "Olha Ivanova",
-          role: "Founder, Baza Educat · Baza Skill",
+          role: "Founder, Baza Educat · Baza Skill · волонтерський проєкт",
         },
         {
           quote:
             "Я мала нагоду працювати з Віталієм на волонтерських проєктах, де він виконував роль тім ліда та фронтенд розробника. Віталій зарекомендував себе як відповідальний і професійний спеціаліст, який доводить всі процеси до кінця. Крім того, він завжди відкритий до нових ідей і готовий допомогти у вирішенні проблем в команді. Співпраця з Віталієм комфортна і чітка, і я впевнена, що він стане цінним активом для будь-якого проєкту чи організації.",
           author: "Natalia Mahera",
-          role: "Frontend developer",
+          role: "Frontend developer · волонтерський проєкт",
         },
       ],
     },
@@ -299,6 +300,10 @@ export const copy: Record<Lang, Copy> = {
           a: "Базове технічне SEO входить: мета-теги, адаптивність, швидке завантаження, карта сайту. Тексти, ключові слова і просування обговорюємо окремо.",
         },
         {
+          q: "Чи можливо спочатку поспілкуватись без глибокої технічної заявки?",
+          a: "Так. Опишіть бізнес-завдання, поточну ситуацію та очікуваний термін. Я відповім з уточненнями й запропоную наступний безпечний крок.",
+        },
+        {
           q: "Що буде після моєї заявки?",
           a: "Я відповім протягом доби з уточненнями або оцінкою. Після погодження надішлю письмово план сторінок, обсяг і терміни.",
         },
@@ -306,7 +311,7 @@ export const copy: Record<Lang, Copy> = {
     },
     contact: {
       title: "Обговоримо ваш проєкт?",
-      text: "Напишіть кілька речень про задачу: що за бізнес, що хочете отримати й до якого терміну. Я відповім з уточненнями або одразу з оцінкою.",
+      text: "Напишіть кілька речень про задачу: що за бізнес, що зараз не працює і який результат очікуєте. Я визначу правильний формат роботи та повернуся з уточненнями або оцінкою.",
       email: "Написати на пошту",
       telegram: "Написати в Telegram",
       note: "Зазвичай відповідаю протягом доби.",
@@ -328,7 +333,7 @@ export const copy: Record<Lang, Copy> = {
         details: "Опишіть задачу",
         deadline: "Бажаний термін",
         budget: "Бюджет",
-        auditOption: "Безкоштовний аудит сайту",
+        auditOption: "Консультація щодо задачі",
         budgetOptions: [
           "Поки не знаю",
           "8 000–25 000 грн: лендінг або сайт-візитка",
@@ -370,9 +375,9 @@ export const copy: Record<Lang, Copy> = {
     cta: "Discuss a project",
     hero: {
       eyebrow: "Vitalii Prytula · frontend developer",
-      title: "Websites and web apps that work for your business",
-      text: "I build landing pages, online stores and web apps with React and Next.js. I take care of the whole path from page structure to launch, explain things in plain words and keep every agreement in writing.",
-      primary: "Discuss a project",
+      title: "A website or web app built for a specific business goal",
+      text: "I build landing pages, online stores and web apps with React and Next.js that customers can understand and use without unnecessary steps. We align the goal and scope first, then I share progress and deliver the finished result.",
+      primary: "Get a project estimate",
       secondary: "See my work",
       facts: [
         { value: "since 2022", label: "working with clients" },
@@ -382,7 +387,7 @@ export const copy: Record<Lang, Copy> = {
     },
     services: {
       title: "How I can help",
-      lead: "Four kinds of work I do most often. Not sure which one you need? Describe the situation and I'll point you in the right direction.",
+      lead: "We start with the goal and current state of the project, then choose the right format and scope. Below are the packages and starting prices I offer most often.",
       youGet: "You get",
       forWhom: "Who it's for",
       items: [
@@ -447,9 +452,10 @@ export const copy: Record<Lang, Copy> = {
     },
     work: {
       title: "Work",
-      lead: "Projects where I was responsible for the interface and for making it work with real data.",
+      lead: "Projects where I was responsible for a clear interface, real data and readiness for future development.",
       demo: "Demo",
       code: "Code",
+      outcome: "Result",
       items: [
         {
           name: "SVAROCK",
@@ -457,7 +463,7 @@ export const copy: Record<Lang, Copy> = {
           problem:
             "The store was built in a site builder and was limited in navigation and two-language support.",
           result:
-            "Migrated to Next.js: bilingual interface, category catalog, search, Supabase database.",
+            "The store gained clear navigation, a bilingual category catalog and search instead of site-builder limitations.",
           stack: ["Next.js", "TypeScript", "Tailwind", "next-intl", "Supabase"],
           ...projectAssets.svarock,
         },
@@ -466,7 +472,7 @@ export const copy: Record<Lang, Copy> = {
           kind: "Web app",
           problem: "Users need to check a vehicle VIN quickly and get a readable breakdown.",
           result:
-            "VIN validation, decoded result, API error handling, history of the last three lookups. Responsive from 420 to 1440 px.",
+            "Users can check a VIN in a few steps, receive a readable breakdown and see a clear error instead of a technical API response.",
           stack: ["React", "TypeScript", "NHTSA API"],
           ...projectAssets.vinDecoder,
         },
@@ -476,7 +482,7 @@ export const copy: Record<Lang, Copy> = {
           problem:
             "A website centered on motion and visual effects needs more than a conventional static layout.",
           result:
-            "Created a responsive interface with coordinated animations, smooth transitions and a strong sense of depth.",
+            "The content stays clear on mobile and desktop, while animation adds to the story instead of creating a conventional static template.",
           stack: ["Next.js", "TypeScript", "Animation", "Vercel"],
           ...projectAssets.everythingMoves,
         },
@@ -486,7 +492,7 @@ export const copy: Record<Lang, Copy> = {
           problem:
             "A catalog of design assets with a learning track and gamification features was needed.",
           result:
-            "Built the frontend foundation: an asset catalog, detail page and structure for the learning track.",
+            "The client received a validated product foundation: an asset catalog, detail page and structure for the learning track.",
           stack: ["Next.js", "TypeScript", "Supabase", "Tailwind v4"],
           ...projectAssets.stockPlatform,
         },
@@ -510,19 +516,19 @@ export const copy: Record<Lang, Copy> = {
       ],
     },
     testimonials: {
-      title: "Testimonials",
+      title: "People I have worked with",
       items: [
         {
           quote:
-            "Віталій долучився до розробки соціальних проєктів як волонтер-фронтенд розробник і поступово підвищував рівень складності проєктів. Брав участь у розробці лендінгу військового збору, складного сайту з реєстрацією користувача і проєкту з CRM системою. Наполегливо і правильно опановує інформацію, буде впевненим фахівцем в будь-якій компанії. Відповідальний, команду не підводив. Знає процес розробки, вивчає нові бібліотеки. Рекомендовано для роботи, з задоволенням буду слідкувати за його кар`єрою.",
+            "Vitalii joined the development of social projects as a volunteer frontend developer and gradually took on more complex work. He contributed to a military fundraiser landing page, a site with user registration and a CRM project. He learns carefully and consistently, takes responsibility and does not let the team down. I confidently recommend him for future work.",
           author: "Olha Ivanova",
-          role: "Founder, Baza Educat · Baza Skill",
+          role: "Founder, Baza Educat · Baza Skill · volunteer project",
         },
         {
           quote:
-            "Я мала нагоду працювати з Віталієм на волонтерських проєктах, де він виконував роль тім ліда та фронтенд розробника. Віталій зарекомендував себе як відповідальний і професійний спеціаліст, який доводить всі процеси до кінця. Крім того, він завжди відкритий до нових ідей і готовий допомогти у вирішенні проблем в команді. Співпраця з Віталієм комфортна і чітка, і я впевнена, що він стане цінним активом для будь-якого проєкту чи організації.",
+            "I had the opportunity to work with Vitalii on volunteer projects as a team lead and frontend developer. He proved to be responsible and professional, and saw processes through to completion. He is open to new ideas and ready to help solve team challenges. Working with him is comfortable and clear, and I am confident he will be a valuable asset to future projects.",
           author: "Natalia Mahera",
-          role: "Frontend developer",
+          role: "Frontend developer · volunteer project",
         },
       ],
     },
@@ -566,6 +572,10 @@ export const copy: Record<Lang, Copy> = {
           a: "Basic technical SEO is included: meta tags, responsive layout, fast loading, sitemap. Copywriting, keywords and promotion are discussed separately.",
         },
         {
+          q: "Can we talk before a detailed technical brief exists?",
+          a: "Yes. Describe the business task, the current situation and the target deadline. I'll ask follow-up questions and suggest the next practical step.",
+        },
+        {
           q: "What happens after my request?",
           a: "I reply within a day with questions or an estimate. Once we agree, I send a written page plan, scope and timeline.",
         },
@@ -573,7 +583,7 @@ export const copy: Record<Lang, Copy> = {
     },
     contact: {
       title: "Let's discuss your project",
-      text: "Send a few sentences about the task: what the business is, what you want to get and by when. I'll reply with questions or straight away with an estimate.",
+      text: "Send a few sentences about the task: what the business is, what is not working and what result you expect. I'll choose the right format and reply with questions or an estimate.",
       email: "Write by email",
       telegram: "Write on Telegram",
       note: "I usually reply within a day.",
@@ -595,7 +605,7 @@ export const copy: Record<Lang, Copy> = {
         details: "Describe the task",
         deadline: "Preferred deadline",
         budget: "Budget",
-        auditOption: "Free website audit",
+        auditOption: "Project consultation",
         budgetOptions: [
           "Not sure yet",
           "8,000–25,000 UAH: landing page or business-card site",

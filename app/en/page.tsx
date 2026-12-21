@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Page from "../page";
 import { siteUrl } from "@/lib/site";
 
-const title = "Vitalii Prytula · frontend developer | Websites and web apps on Next.js";
+const title = "Vitalii Prytula · frontend developer | Websites and web apps for business goals";
 const description =
-  "Frontend developer Vitalii Prytula: landing pages, online stores and web apps with React and Next.js. Plain-language process, agreements in writing, reply within a day.";
+  "Frontend developer Vitalii Prytula builds landing pages, online stores and web apps with React and Next.js for a specific business goal. Scope and agreements in writing.";
 
 export const metadata: Metadata = {
   title,
