@@ -10,7 +10,7 @@ export const MobileCta = () => {
     <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-bg/95 p-3 backdrop-blur md:hidden">
       <a
         href="#contact"
-        className="block rounded-full bg-accent px-6 py-3 text-center text-sm font-medium text-white shadow-lg shadow-accent/25"
+        className="block rounded-full w-full bg-accent px-6 py-3 text-center text-sm font-medium text-white shadow-lg shadow-accent/25"
       >
         {t.hero.primary}
       </a>
