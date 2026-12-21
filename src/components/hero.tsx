@@ -1,6 +1,6 @@
 "use client";
 
-import { useLanguage } from "@/components/language-provider";
+import { useLanguage } from "@/src/components/language-provider";
 
 type HeroItem = { title: string; forWhom: string };
 

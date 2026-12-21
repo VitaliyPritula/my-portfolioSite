@@ -1,7 +1,7 @@
 "use client";
 
-import { useLanguage } from "@/components/language-provider";
-import { Section } from "@/components/section";
+import { Section } from "@/src/components/section";
+import { useLanguage } from "@/src/components/language-provider";
 
 export const Services = () => {
   const { t } = useLanguage();
@@ -15,6 +15,7 @@ export const Services = () => {
             className="flex flex-col rounded-2xl border border-line bg-surface p-7 transition-colors hover:border-ink"
           >
             <h3 className="text-xl font-semibold tracking-tight">{service.title}</h3>
+            <p className="mt-3 text-lg font-semibold text-accent">{service.price}</p>
             <p className="mt-2 text-sm text-muted">
               <span className="font-medium text-ink">{t.services.forWhom}:</span> {service.forWhom}
             </p>

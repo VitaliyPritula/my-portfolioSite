@@ -8,6 +8,12 @@ const sitemap = (): MetadataRoute.Sitemap => [
     changeFrequency: "monthly",
     priority: 1,
   },
+  {
+    url: `${siteUrl}/en`,
+    lastModified: new Date(),
+    changeFrequency: "monthly",
+    priority: 0.8,
+  },
 ];
 
 export default sitemap;
