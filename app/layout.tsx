@@ -1,16 +1,49 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { LanguageProvider } from "@/components/language-provider";
+import { siteDescription, siteName, siteUrl } from "@/lib/site";
 import "./globals.css";
 
+const title = `${siteName} · фронтенд-розробник | Сайти та вебзастосунки на Next.js`;
+
 export const metadata: Metadata = {
-  title: "Віталій Притула · фронтенд-розробник | Сайти та вебзастосунки",
-  description:
-    "Лендінги, інтернет-магазини та вебзастосунки на React і Next.js для бізнесу. Frontend developer: landing pages, online stores and web apps.",
+  metadataBase: new URL(siteUrl),
+  title,
+  description: siteDescription,
+  applicationName: siteName,
+  authors: [{ name: siteName, url: siteUrl }],
+  creator: siteName,
+  keywords: [
+    "фронтенд-розробник",
+    "Next.js розробник",
+    "React розробник",
+    "створення сайтів",
+    "розробка лендінгів",
+    "інтернет-магазин на Next.js",
+    "вебзастосунок",
+    "frontend developer Ukraine",
+  ],
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+  },
   openGraph: {
-    title: "Віталій Притула · фронтенд-розробник",
-    description: "Сайти та вебзастосунки, які працюють на ваш бізнес.",
     type: "website",
+    url: "/",
+    siteName,
+    title,
+    description: siteDescription,
+    locale: "uk_UA",
+    alternateLocale: ["en_US"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description: siteDescription,
   },
 };
 
