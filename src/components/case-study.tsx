@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { caseSlugs } from "@/lib/cases";
-import { copy, type Lang } from "@/lib/content";
+import { copy } from "@/lib/content-en";
+import type { Lang } from "@/lib/content";
 
 type CaseStudyProps = { lang: Lang; slug: string };
 
@@ -24,9 +25,28 @@ export const CaseStudy = ({ lang, slug }: CaseStudyProps) => {
       <Link href={l.work} className="text-sm font-medium text-accent hover:underline">
         {l.back}
       </Link>
+      <div className="flex items-center flex-wrap justify-between">
+        <div className="">
+          <p className="mt-8 text-xs font-medium uppercase tracking-wider text-accent">{project.kind}</p>
+          <h1 className="mt-2 text-4xl font-semibold tracking-tight md:text-5xl">{project.name}</h1>
 
-      <p className="mt-8 text-xs font-medium uppercase tracking-wider text-accent">{project.kind}</p>
-      <h1 className="mt-2 text-4xl font-semibold tracking-tight md:text-5xl">{project.name}</h1>
+        </div>
+        {project.demo || project.repo ? (
+          <div className="mt-10 flex flex-wrap gap-3">
+            {project.demo ? (
+              <a href={project.demo} target="_blank" rel="noopener noreferrer" className="rounded-full border border-line px-5 py-2.5 text-sm font-medium hover:border-ink">
+                {l.demo} ↗
+              </a>
+            ) : null}
+            {project.repo ? (
+              <a href={project.repo} target="_blank" rel="noopener noreferrer" className="rounded-full border border-line px-5 py-2.5 text-sm font-medium hover:border-ink">
+                {l.code} ↗
+              </a>
+            ) : null}
+          </div>
+        ) : null}
+      </div>
+
 
       {project.image ? (
         // eslint-disable-next-line @next/next/no-img-element
@@ -53,21 +73,6 @@ export const CaseStudy = ({ lang, slug }: CaseStudyProps) => {
           ))}
         </ul>
       </section>
-
-      {project.demo || project.repo ? (
-        <div className="mt-10 flex flex-wrap gap-3">
-          {project.demo ? (
-            <a href={project.demo} target="_blank" rel="noopener noreferrer" className="rounded-full border border-line px-5 py-2.5 text-sm font-medium hover:border-ink">
-              {l.demo} ↗
-            </a>
-          ) : null}
-          {project.repo ? (
-            <a href={project.repo} target="_blank" rel="noopener noreferrer" className="rounded-full border border-line px-5 py-2.5 text-sm font-medium hover:border-ink">
-              {l.code} ↗
-            </a>
-          ) : null}
-        </div>
-      ) : null}
 
       <div className="mt-16 rounded-3xl bg-ink p-8 text-white">
         <Link href={`${l.home}#contact`} className="inline-block rounded-full bg-white px-6 py-3 text-sm font-medium text-ink">

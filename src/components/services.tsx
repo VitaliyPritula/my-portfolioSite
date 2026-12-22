@@ -1,10 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import { Section } from "@/src/components/section";
 import { useLanguage } from "@/src/components/language-provider";
+import { caseSlugs } from "@/lib/cases";
 
 export const Services = () => {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  const workBase = lang === "en" ? "/en/work" : "/work";
 
   return (
     <Section id="services" title={t.services.title} lead={t.services.lead}>
@@ -19,6 +22,17 @@ export const Services = () => {
             <p className="mt-2 text-sm text-muted">
               <span className="font-medium text-ink">{t.services.forWhom}:</span> {service.forWhom}
             </p>
+            {service.example !== undefined && (
+              <p className="mt-2 text-sm text-muted">
+                <span className="font-medium text-ink">{t.services.example}:</span>{" "}
+                <Link
+                  href={`${workBase}/${caseSlugs[service.example] ?? ""}`}
+                  className="text-accent underline-offset-4 hover:underline"
+                >
+                  {t.work.items[service.example]?.name}
+                </Link>
+              </p>
+            )}
             <p className="mt-5 text-xs font-medium uppercase tracking-wider text-accent">
               {t.services.youGet}
             </p>

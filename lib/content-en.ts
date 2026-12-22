@@ -1,0 +1,290 @@
+import { projectAssets, ukCopy, type Copy, type Lang } from "@/lib/content";
+
+const enCopy: Copy = {
+  nav: {
+    services: "Services",
+    work: "Work",
+    process: "Process",
+    faq: "FAQ",
+    contact: "Contact",
+  },
+  cta: "Discuss a project",
+  hero: {
+    eyebrow: "Vitalii Prytula · frontend developer",
+    title: "Websites that help your business get inquiries",
+    text: "I build landing pages, online stores and web apps with React and Next.js using clear structure, responsive layouts and a smooth path to action. We define the goal and target audience first, then agree on scope and launch the finished project.",
+    primary: "Get a project estimate",
+    secondary: "See my work",
+    facts: [
+      { value: "since 2022", label: "working with clients" },
+      { value: "Next.js, React · TypeScript", label: "main stack" },
+      { value: "UA / EN", label: "Ukrainian and English" },
+    ],
+  },
+  services: {
+    title: "How I can help",
+    lead: "Starting prices. The exact scope is set after a short description of your task.",
+    youGet: "You get",
+    forWhom: "Who it's for",
+    example: "Example",
+    items: [
+      {
+        title: "Landing page or business-card site",
+        price: "from 8,000 UAH",
+        forWhom: "For services, events, small businesses and new product launches.",
+        example: 1,
+        you: [
+          "A clear structure: what you offer and what the visitor should do next",
+          "Fast loading and a mobile-first layout",
+          "A request form that lands in your Telegram or inbox",
+        ],
+      },
+      {
+        title: "Online store on Next.js",
+        price: "from 35,000 UAH",
+        forWhom: "For those who outgrew a site builder or need custom logic.",
+        example: 0,
+        you: [
+          "Catalog, search, cart, user account",
+          "Database (Supabase) and API integrations",
+          "Two interface languages if you sell beyond Ukraine",
+        ],
+      },
+      {
+        title: "Web app or dashboard",
+        price: "from 40,000 UAH",
+        forWhom: "For internal tools, CRMs, data panels and MVPs.",
+        example: 2,
+        you: [
+          "An interface that is comfortable to use every day",
+          "Type-safe code that is easy to extend",
+          "A working MVP you can put in front of users",
+        ],
+      },
+      {
+        title: "Site refresh or migration",
+        price: "from 600 UAH/hour or from 15,000 UAH per package",
+        forWhom: "For sites that are slow, confusing or built in a hurry.",
+        you: [
+          "A code audit and a list of what is worth changing",
+          "Migration to Next.js without losing content",
+          "A cleaner structure so future changes cost less",
+        ],
+      },
+    ],
+  },
+  why: {
+    title: "What you get when you work with me",
+    items: [
+      {
+        title: "Results you can see in your business",
+        text: "First we define what should change for your business after launch, then we pick the solution.",
+      },
+      {
+        title: "Always know what's happening",
+        text: "Tasks, deadlines and changes are written down. You always see what is done, what is in progress and what is next.",
+      },
+      {
+        title: "Code you can keep building on",
+        text: "4+ years in frontend, 2+ of them with React and Next.js. I led frontend at a volunteer organization, ran code reviews and mentored junior developers, so I write code that's easy to maintain and build on.",
+      },
+    ],
+  },
+  work: {
+    title: "Work",
+    lead: "Projects where I was responsible for a clear interface, real data and readiness for future development.",
+    demo: "Demo",
+    code: "Code",
+    outcome: "Result",
+    items: [
+      {
+        name: "SVAROCK",
+        kind: "Rock merch online store",
+        problem:
+          "The store was built in a site builder and was limited in navigation and two-language support.",
+        result:
+          "The store gained clear navigation, a bilingual category catalog and search instead of site-builder limitations.",
+        stack: ["Next.js", "TypeScript", "Tailwind", "next-intl", "Supabase"],
+        ...projectAssets.svarock,
+      },
+      {
+        name: "Chat Application",
+        kind: "Chat app landing page",
+        problem:
+          "The chat app needed a landing page that quickly explains its benefits to potential customers.",
+        result:
+          "The page showcases the product's key features and customer testimonials, with clear calls to try the service.",
+        stack: ["Landing page", "Product showcase", "CTA"],
+        ...projectAssets.chatApplication,
+      },
+      {
+        name: "VIN Decoder",
+        kind: "Web app",
+        problem: "Users need to check a vehicle VIN quickly and get a readable breakdown.",
+        result:
+          "Users can check a VIN in a few steps, receive a readable breakdown and see a clear error instead of a technical API response.",
+        stack: ["React", "TypeScript", "NHTSA API"],
+        ...projectAssets.vinDecoder,
+      },
+      {
+        name: "Everything That Moves",
+        kind: "Animated website",
+        problem:
+          "A website centered on motion and visual effects needs more than a conventional static layout.",
+        result:
+          "The content stays clear on mobile and desktop, while animation adds to the story instead of creating a conventional static template.",
+        stack: ["Next.js", "TypeScript", "Animation", "Vercel"],
+        ...projectAssets.everythingMoves,
+      },
+      {
+        name: "Stock content platform",
+        kind: "Client MVP",
+        problem:
+          "A catalog of design assets with a learning track and gamification features was needed.",
+        result:
+          "The client received a validated product foundation: an asset catalog, detail page and structure for the learning track.",
+        stack: ["Next.js", "TypeScript", "Supabase", "Tailwind v4"],
+        ...projectAssets.stockPlatform,
+      },
+    ],
+  },
+  process: {
+    title: "How we work",
+    items: [
+      {
+        title: "1. Brief and estimate",
+        text: "You describe the task, I ask clarifying questions and come back with a plan, timeline and price.",
+      },
+      {
+        title: "2. Design and development",
+        text: "I work in stages and show interim results so changes happen early, not at the end.",
+      },
+      {
+        title: "3. Launch and support",
+        text: "I deploy, test on different devices, hand over access and stay in touch.",
+      },
+    ],
+  },
+  testimonials: {
+    title: "People I have worked with",
+    items: [
+      {
+        quote:
+          "Vitalii joined the development of social projects as a volunteer frontend developer and gradually took on more complex work. He contributed to a military fundraiser landing page, a site with user registration and a CRM project. He learns carefully and consistently, takes responsibility and does not let the team down. I confidently recommend him for future work.",
+        author: "Olha Ivanova",
+        role: "Founder, Baza Educat · Baza Skill · volunteer project",
+      },
+      {
+        quote:
+          "I had the opportunity to work with Vitalii on volunteer projects as a team lead and frontend developer. He proved to be responsible and professional, and saw processes through to completion. He is open to new ideas and ready to help solve team challenges. Working with him is comfortable and clear, and I am confident he will be a valuable asset to future projects.",
+        author: "Natalia Mahera",
+        role: "Frontend developer · volunteer project",
+      },
+    ],
+  },
+  notFor: {
+    title: "Who I don't work with",
+    items: [
+      "Projects where the business goal after launch is still undefined",
+      "\"Build it in a day\" requests without agreeing on scope and timeline",
+      "Copying someone else's design without the rights to use it",
+    ],
+  },
+  faq: {
+    title: "FAQ",
+    items: [
+      {
+        q: "How much does it cost?",
+        a: "It depends on scope. After a short description of the task I give you a price and timeline before work starts, with no hidden extras.",
+      },
+      {
+        q: "How do we communicate?",
+        a: "Mostly in writing: Telegram or email. Nothing gets lost and both sides have a record of what was agreed. A call is possible when needed.",
+      },
+      {
+        q: "Can the scope change mid-project?",
+        a: "Yes. If a change goes beyond what we agreed, I write down how it affects timeline and cost and we decide together.",
+      },
+      {
+        q: "What happens after launch?",
+        a: "You receive the code, access and short instructions. I can help with changes and further development if needed.",
+      },
+      {
+        q: "Do you work with existing sites?",
+        a: "Yes. I can refresh the design, speed the site up or migrate it to Next.js.",
+      },
+      {
+        q: "Can I get a cheaper option?",
+        a: "Yes, the simplest lever is scope. For example, start with a landing page and add the store later. Tell me your budget and I'll say what is realistic for it.",
+      },
+      {
+        q: "Is SEO included in development?",
+        a: "Basic technical SEO is included: meta tags, responsive layout, fast loading, sitemap. Copywriting, keywords and promotion are discussed separately.",
+      },
+      {
+        q: "Can we talk before a detailed technical brief exists?",
+        a: "Yes. Describe the business task, the current situation and the target deadline. I'll ask follow-up questions and suggest the next practical step.",
+      },
+      {
+        q: "What happens after my request?",
+        a: "I reply within a day with questions or an estimate. Once we agree, I send a written page plan, scope and timeline.",
+      },
+    ],
+  },
+  contact: {
+    title: "Let's discuss your project",
+    text: "Send a few sentences about the task: what the business is, what is not working and what result you expect. I'll choose the right format and reply with questions or an estimate.",
+    email: "Write by email",
+    telegram: "Write on Telegram",
+    note: "I usually reply within a day.",
+    privacy: "Privacy policy",
+    stack: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Supabase"],
+    start: {
+      title: "What you get at the start",
+      items: [
+        "A page plan and structure before work begins",
+        "Agreed scope in writing",
+        "An approximate timeline",
+        "Basic technical SEO built in",
+      ],
+    },
+    form: {
+      title: "Or send a short brief",
+      name: "Your name",
+      type: "What you need",
+      details: "Describe the task",
+      deadline: "Preferred deadline",
+      budget: "Budget",
+      auditOption: "Project consultation",
+      budgetOptions: [
+        "Not sure yet",
+        "8,000–25,000 UAH: landing page or business-card site",
+        "35,000–90,000 UAH: online store",
+        "40,000–120,000 UAH: web app or dashboard",
+      ],
+      placeholders: {
+        name: "How should I address you",
+        details: "What the business is, what you want to get, what already exists",
+        deadline: "For example: by the end of the month",
+        contact: "Email or Telegram handle so I can reply",
+      },
+      submit: "Send brief",
+      hint: "The brief will be sent to pritula.vitaly94@gmail.com.",
+      copied: "Brief copied.",
+      sent: "The brief was sent successfully.",
+      error: "Couldn't send the brief. Please try again or write by email.",
+      subject: "Project request from the website",
+      bodyIntro: "Hi! I'd like to discuss a project.",
+      labels: {
+        name: "Name",
+        type: "Task type",
+        details: "Description",
+        deadline: "Deadline",
+        contact: "Email or Telegram",
+      },
+    },
+  },
+  footer: "Vitalii Prytula · frontend developer",
+};
+
+export const copy = { uk: ukCopy, en: enCopy } satisfies Record<Lang, Copy>;

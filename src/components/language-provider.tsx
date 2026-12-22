@@ -2,7 +2,8 @@
 
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
-import { copy, type Copy, type Lang } from "@/lib/content";
+import { copy } from "@/lib/content-en";
+import type { Copy, Lang } from "@/lib/content";
 
 type LanguageContextValue = {
   lang: Lang;
