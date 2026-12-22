@@ -6,6 +6,12 @@ import { siteDescription, siteName, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const title = `Сайти, магазини й вебзастосунки для конкретних задач бізнесу · ${siteName} · фронтенд-розробник`;
+const sitePreviewImage = {
+  url: "/og-image.png",
+  width: 1602,
+  height: 738,
+  alt: "Превʼю сайту портфоліо Віталія Притули",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -39,6 +45,7 @@ export const metadata: Metadata = {
     siteName,
     title,
     description: siteDescription,
+    images: [sitePreviewImage],
     locale: "uk_UA",
     alternateLocale: ["en_US"],
   },
@@ -46,6 +53,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title,
     description: siteDescription,
+    images: [sitePreviewImage.url],
   },
 };
 
