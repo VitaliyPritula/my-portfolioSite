@@ -102,7 +102,7 @@ export const copy: Record<Lang, Copy> = {
     cta: "Обговорити проєкт",
     hero: {
       eyebrow: "Віталій Притула · фронтенд-розробник",
-      title: "Сайти, магазини й вебзастосунки для конкретних задач бізнесу",
+      title: "Сайти, які допомагають бізнесу отримувати заявки",
       text: "Створюю лендінги, інтернет-магазини й вебзастосунки на React та Next.js: зрозумілою структурою, швидкою адаптацією та зручним шляхом до дії. Спочатку визначаємо мету й цільову аудиторію, потім фіксуємо обсяг і запускаємо готовий проєкт.",
       primary: "Отримати оцінку проєкту",
       secondary: "Подивитись роботи",
@@ -206,7 +206,7 @@ export const copy: Record<Lang, Copy> = {
         },
         {
           name: "Все що рухається",
-          kind: "Сайт з анімціями",
+          kind: "Сайт з анімаціями",
           problem:
             "Для сайту з акцентом на рух та візуальний ефект недостатньо звичайної статичної верстки.",
           result:
@@ -375,7 +375,7 @@ export const copy: Record<Lang, Copy> = {
     cta: "Discuss a project",
     hero: {
       eyebrow: "Vitalii Prytula · frontend developer",
-      title: "Websites, stores and web apps for specific business tasks",
+      title: "Websites that help your business get inquiries",
       text: "I build landing pages, online stores and web apps with React and Next.js using clear structure, responsive layouts and a smooth path to action. We define the goal and target audience first, then agree on scope and launch the finished project.",
       primary: "Get a project estimate",
       secondary: "See my work",
