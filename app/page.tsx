@@ -49,7 +49,7 @@ const structuredData = {
         itemListElement: [
           {
             "@type": "Offer",
-            name: "Лендінг або сайт-візитка",
+            name: "Лендінг, сайт-візитка",
             priceCurrency: "UAH",
             priceSpecification: { "@type": "PriceSpecification", minPrice: 8000, priceCurrency: "UAH" },
           },
@@ -61,7 +61,7 @@ const structuredData = {
           },
           {
             "@type": "Offer",
-            name: "Вебзастосунок або дашборд",
+            name: "Вебзастосунок, дашборд",
             priceCurrency: "UAH",
             priceSpecification: { "@type": "PriceSpecification", minPrice: 40000, priceCurrency: "UAH" },
           },
@@ -86,10 +86,10 @@ const Page = () => (
     <Header />
     <main>
       <Hero />
+      <Work />
       <Services />
       <NotFor />
       <Why />
-      <Work />
       <Process />
       <Testimonials />
       <Faq />
