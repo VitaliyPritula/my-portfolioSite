@@ -183,11 +183,11 @@ const enCopy: Copy = {
     ],
   },
   notFor: {
-    title: "Who I don't work with",
+    title: "What matters before we start",
     items: [
-      "Projects where the business goal after launch is still undefined",
-      "\"Build it in a day\" requests without agreeing on scope and timeline",
-      "Copying someone else's design without the rights to use it",
+      "We start by defining together what the site should do for your business",
+      "We agree on scope and timeline before any work begins",
+      "I create an original design or work with yours, as long as you own the rights",
     ],
   },
   faq: {
