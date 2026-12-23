@@ -29,7 +29,7 @@ const Preview = ({ name, image, tone, label, href }: PreviewProps) => {
     <>
       {image ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={image} alt={label} className="aspect-[16/10] w-full object-cover object-top" />
+        <img src={image} alt={label} loading="lazy" decoding="async" className="aspect-[16/10] w-full object-cover object-top" />
       ) : (
         <div
           role="img"
@@ -91,6 +91,7 @@ export const Work = () => {
               <p className="mt-4 text-sm leading-relaxed">
                 <span className="font-medium text-ink">{t.work.outcome}:</span> {project.result}
               </p>
+              <p className="mt-4 text-sm font-medium text-accent">{project.fit}</p>
 
               <ul className="mt-5 flex flex-wrap gap-2">
                 {project.stack.map((tech) => (

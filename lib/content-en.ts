@@ -12,7 +12,7 @@ const enCopy: Copy = {
   hero: {
     eyebrow: "Vitalii Prytula · frontend developer",
     title: "Websites that help your business get inquiries",
-    text: "I build landing pages, online stores and web apps with React and Next.js using clear structure, responsive layouts and a smooth path to action. We define the goal and target audience first, then agree on scope and launch the finished project.",
+    text: "I build landing pages, online stores and web apps with React and Next.js. First we define what the site should do for your business, then agree on scope, price and timeline, and I launch the finished project.",
     primary: "Get a project estimate",
     secondary: "See my work",
     facts: [
@@ -22,7 +22,7 @@ const enCopy: Copy = {
     ],
   },
   services: {
-    title: "How I can help",
+    title: "Services and pricing",
     lead: "Starting prices. The exact scope is set after a short description of your task.",
     youGet: "You get",
     forWhom: "Who it's for",
@@ -65,6 +65,7 @@ const enCopy: Copy = {
         title: "Site refresh or migration",
         price: "from 600 UAH/hour or from 15,000 UAH per package",
         forWhom: "For sites that are slow, confusing or built in a hurry.",
+        example: 0,
         you: [
           "A code audit and a list of what is worth changing",
           "Migration to Next.js without losing content",
@@ -92,7 +93,7 @@ const enCopy: Copy = {
   },
   work: {
     title: "Work",
-    lead: "Projects where I was responsible for a clear interface, real data and readiness for future development.",
+    lead: "Each case shows the task, what I did and what it changed. Every service has an example.",
     demo: "Demo",
     code: "Code",
     outcome: "Result",
@@ -101,38 +102,65 @@ const enCopy: Copy = {
         name: "SVAROCK",
         kind: "Rock merch online store",
         problem:
-          "The store was built in a site builder and was limited in navigation and two-language support.",
+          "The store ran on a site builder, so a second language, new catalog sections and navigation changes all needed workarounds.",
+        solution: [
+          "Moved the store to Next.js and rebuilt navigation: catalog sections from clothing to tickets, a blog and search",
+          "Added two interface languages with separate page URLs for Ukrainian and English",
+          "Built the cart, favorites, customer login and a payment and delivery page",
+          "Connected Supabase for products and accounts",
+        ],
         result:
-          "The store gained clear navigation, a bilingual category catalog and search instead of site-builder limitations.",
+          "Shoppers quickly find the right category through the menu or search and see price and sizes right in the catalog. The owner got a store that can grow without site-builder limits.",
+        fit: "A good fit if your store has outgrown a site builder or needs custom logic.",
         stack: ["Next.js", "TypeScript", "Tailwind", "next-intl", "Supabase"],
         ...projectAssets.svarock,
       },
       {
         name: "Chat Application",
-        kind: "Chat app landing page",
+        kind: "Landing page for an online service",
         problem:
-          "The chat app needed a landing page that quickly explains its benefits to potential customers.",
+          "A chat service needed a page that explains to businesses within seconds why they need the product, and leads visitors to sign up.",
+        solution: [
+          "Built the page around a sales flow: offer, benefits, use cases, testimonials, call to action",
+          "Put the main benefit, a start button and social proof (customer count and rating) on the first screen",
+          "Repeated the start button at the end of the page and made the layout mobile-friendly",
+        ],
         result:
-          "The page showcases the product's key features and customer testimonials, with clear calls to try the service.",
+          "Visitors understand what the product is and who it's for from the first screen, then see benefits and testimonials. The start button is at the top and the bottom, so nobody has to look for it.",
+        fit: "A good fit if you need a landing page for a service, product or launch.",
         stack: ["Landing page", "Product showcase", "CTA"],
         ...projectAssets.chatApplication,
       },
       {
         name: "VIN Decoder",
-        kind: "Web app",
-        problem: "Users need to check a vehicle VIN quickly and get a readable breakdown.",
+        kind: "Web app on open data",
+        problem:
+          "Decoding a car's VIN through the government NHTSA API means dealing with a raw technical response, which is awkward for regular people.",
+        solution: [
+          "Built a form that validates the VIN before the request, so invalid codes are never sent",
+          "Turned the API response into a readable list of specs and a separate reference of parameters",
+          "Replaced technical errors with clear messages and kept the three latest checks",
+          "Made the interface work on screens from phone to desktop",
+        ],
         result:
-          "Users can check a VIN in a few steps, receive a readable breakdown and see a clear error instead of a technical API response.",
+          "Users enter a VIN and get a readable breakdown instead of a technical response. They can return to recent checks without typing the code again.",
+        fit: "A good fit if you need a web app or dashboard that works with data through an API.",
         stack: ["React", "TypeScript", "NHTSA API"],
         ...projectAssets.vinDecoder,
       },
       {
         name: "Everything That Moves",
-        kind: "Animated website",
+        kind: "Website with 3D and animation",
         problem:
-          "A website centered on motion and visual effects needs more than a conventional static layout.",
+          "A Baza Trainee Ukraine team project about animation needed a site that shows motion instead of just describing it, while staying easy to use on a phone.",
+        solution: [
+          "An animated first screen with a 3D character and moving elements",
+          "Animation serves the content: text and navigation stay readable",
+          "Responsive layout for phone and desktop, deployed on Vercel",
+        ],
         result:
-          "The content stays clear on mobile and desktop, while animation adds to the story instead of creating a conventional static template.",
+          "The site is memorable from the first screen, and the content stays clear on any device. It shows how motion can strengthen a brand instead of distracting from it.",
+        fit: "A good fit if you want your site to stand out with animation and motion.",
         stack: ["Next.js", "TypeScript", "Animation", "Vercel"],
         ...projectAssets.everythingMoves,
       },
@@ -140,9 +168,16 @@ const enCopy: Copy = {
         name: "Stock content platform",
         kind: "Client MVP",
         problem:
-          "A catalog of design assets with a learning track and gamification features was needed.",
+          "The client wanted to launch a platform of design assets (UI kits, icons, templates, logos) with a learning track and gamification, while part of the logic was still being refined in Figma.",
+        solution: [
+          "Built the asset catalog and asset detail page with Next.js and TypeScript",
+          "Laid out the structure for the learning track and tasks so they can be added without rework",
+          "Held off on registration until its logic was approved, so the client wouldn't pay for the same work twice",
+          "Deployed on Vercel so the product could be shared by link",
+        ],
         result:
-          "The client received a validated product foundation: an asset catalog, detail page and structure for the learning track.",
+          "The client got a working MVP that can be opened and shown to people right now, plus a foundation for the learning track and gamification.",
+        fit: "A good fit if you need an MVP to test an idea before a big investment.",
         stack: ["Next.js", "TypeScript", "Supabase", "Tailwind v4"],
         ...projectAssets.stockPlatform,
       },

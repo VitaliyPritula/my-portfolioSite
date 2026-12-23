@@ -6,8 +6,8 @@ import type { Lang } from "@/lib/content";
 type CaseStudyProps = { lang: Lang; slug: string };
 
 const labels = {
-  uk: { back: "← Усі роботи", problem: "Задача", result: "Рішення і результат", stack: "Стек", demo: "Демо", code: "Код", cta: "Обговорити схожий проєкт", home: "/", work: "/#work" },
-  en: { back: "← All work", problem: "Challenge", result: "Solution and result", stack: "Stack", demo: "Demo", code: "Code", cta: "Discuss a similar project", home: "/en", work: "/en#work" },
+  uk: { back: "← Усі роботи", problem: "Задача", solution: "Що я зробив", result: "Результат", stack: "Стек", demo: "Демо", code: "Код", cta: "Обговорити схожий проєкт", home: "/", work: "/#work" },
+  en: { back: "← All work", problem: "Challenge", solution: "What I did", result: "Result", stack: "Stack", demo: "Demo", code: "Code", cta: "Discuss a similar project", home: "/en", work: "/en#work" },
 } as const;
 
 export const findCase = (lang: Lang, slug: string) => {
@@ -59,6 +59,15 @@ export const CaseStudy = ({ lang, slug }: CaseStudyProps) => {
       </section>
 
       <section className="mt-10 space-y-3">
+        <h2 className="text-xl font-semibold tracking-tight">{l.solution}</h2>
+        <ul className="list-disc space-y-2 pl-5 leading-relaxed">
+          {project.solution.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="mt-10 space-y-3">
         <h2 className="text-xl font-semibold tracking-tight">{l.result}</h2>
         <p className="leading-relaxed">{project.result}</p>
       </section>
@@ -75,6 +84,7 @@ export const CaseStudy = ({ lang, slug }: CaseStudyProps) => {
       </section>
 
       <div className="mt-16 rounded-3xl bg-ink p-8 text-white">
+        <p className="mb-6 text-lg leading-relaxed">{project.fit}</p>
         <Link href={`${l.home}#contact`} className="inline-block rounded-full bg-white px-6 py-3 text-sm font-medium text-ink">
           {l.cta} →
         </Link>
