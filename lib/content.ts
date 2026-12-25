@@ -59,6 +59,7 @@ export type Copy = {
   };
   services: { title: string; lead: string; items: Service[]; youGet: string; forWhom: string; example: string };
   why: { title: string; items: Step[] };
+  ai: { title: string; items: Step[] };
   work: { title: string; lead: string; demo: string; code: string; outcome: string; items: Project[] };
   process: { title: string; items: Step[] };
   testimonials: { title: string; items: Testimonial[] };
@@ -184,6 +185,23 @@ export const ukCopy: Copy = {
       {
         title: "Код, з яким можна працювати далі",
         text: "Понад 4 роки у фронтенді, з них 2+ роки на React і Next.js. Вів фронтенд у волонтерській організації, проводив код-рев'ю й наставляв молодших розробників, тож пишу код, який легко підтримувати і розвивати далі.",
+      },
+    ],
+  },
+  ai: {
+    title: "Як я використовую AI",
+    items: [
+      {
+        title: "Швидше з рутиною",
+        text: "Використовую AI-інструменти для чернеток типового коду, щоб більше часу лишалось на логіку й деталі вашого проєкту.",
+      },
+      {
+        title: "Додаткова перевірка",
+        text: "AI допомагає шукати помилки та слабкі місця в коді. Це доповнення до ручної перевірки, а не її заміна.",
+      },
+      {
+        title: "Відповідальність на мені",
+        text: "Переглядаю й тестую все, що потрапляє в проєкт, і відповідаю за результат.",
       },
     ],
   },
