@@ -91,6 +91,23 @@ const enCopy: Copy = {
       },
     ],
   },
+  ai: {
+    title: "How I use AI",
+    items: [
+      {
+        title: "Less time on routine",
+        text: "I use AI tools to draft boilerplate code, which leaves more time for the logic and details of your project.",
+      },
+      {
+        title: "An extra check",
+        text: "AI helps me look for bugs and weak spots in the code. It adds to manual review and does not replace it.",
+      },
+      {
+        title: "I stay responsible",
+        text: "I review and test everything that goes into the project, and I answer for the result.",
+      },
+    ],
+  },
   work: {
     title: "Work",
     lead: "Each case shows the task, what I did and what it changed. Every service has an example.",

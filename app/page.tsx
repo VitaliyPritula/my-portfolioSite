@@ -1,3 +1,4 @@
+import { Ai } from "@/src/components/ai";
 import { Contact } from "@/src/components/contact";
 import { Faq } from "@/src/components/faq";
 import { Footer } from "@/src/components/footer";
@@ -90,6 +91,7 @@ const Page = () => (
       <Services />
       <NotFor />
       <Why />
+      <Ai />
       <Process />
       <Testimonials />
       <Faq />
