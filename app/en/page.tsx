@@ -17,10 +17,11 @@ export const metadata: Metadata = {
     title,
     description,
     url: `${siteUrl}/en`,
+    images: ["/og-image.png"],
     locale: "en_US",
     alternateLocale: ["uk_UA"],
   },
-  twitter: { card: "summary_large_image", title, description },
+  twitter: { card: "summary_large_image", title, description, images: ["/og-image.png"] },
 };
 
 export default Page;
