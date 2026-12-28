@@ -15,7 +15,7 @@ export const generateMetadata = async ({ params }: { params: Params }): Promise<
     title: `${project.name} · ${project.kind}`,
     description: project.result,
     alternates: { canonical: `/work/${slug}` },
-    openGraph: { title: project.name, description: project.result, url: `${siteUrl}/work/${slug}` },
+    openGraph: { title: project.name, description: project.result, url: `${siteUrl}/work/${slug}`, images: ["/og-image.png"] },
   };
 };
 

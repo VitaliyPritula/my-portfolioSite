@@ -1,6 +1,5 @@
-// Public site address. Set NEXT_PUBLIC_SITE_URL in .env.local and in the hosting settings,
-// for example https://your-domain.com (no trailing slash).
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
+// Public site address. NEXT_PUBLIC_SITE_URL overrides it (.env.local or hosting settings, no trailing slash).
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://portfolio-vitaliy.vercel.app").replace(/\/$/, "");
 
 export const siteName = "Віталій Притула";
 
