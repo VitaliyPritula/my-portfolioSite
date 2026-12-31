@@ -60,6 +60,7 @@ export type Copy = {
   services: { title: string; lead: string; items: Service[]; youGet: string; forWhom: string; example: string };
   why: { title: string; items: Step[] };
   ai: { title: string; items: Step[] };
+  about: { title: string; text: string; alt: string };
   work: { title: string; lead: string; demo: string; code: string; outcome: string; items: Project[] };
   process: { title: string; items: Step[] };
   testimonials: { title: string; items: Testimonial[] };
@@ -187,6 +188,11 @@ export const ukCopy: Copy = {
         text: "Понад 4 роки у фронтенді, з них 2+ роки на React і Next.js. Вів фронтенд у волонтерській організації, проводив код-рев'ю й наставляв молодших розробників, тож пишу код, який легко підтримувати і розвивати далі.",
       },
     ],
+  },
+  about: {
+    title: "Про мене",
+    text: "Я Віталій, фронтенд-розробник. Роблю сайти й вебзастосунки на React, Next.js і TypeScript. У волонтерському проєкті BazaTrainee керував фронтенд-командою: перевіряв код і допомагав молодшим розробникам. Найзручніше мені спілкуватися письмово: у Telegram або поштою.",
+    alt: "Віталій Притула",
   },
   ai: {
     title: "Як я використовую AI",
