@@ -91,6 +91,11 @@ const enCopy: Copy = {
       },
     ],
   },
+  about: {
+    title: "About me",
+    text: "I'm Vitalii, a frontend developer. I build websites and web apps with React, Next.js and TypeScript. On the volunteer project BazaTrainee I led the frontend team: reviewed code and helped junior developers. Written communication works best for me: Telegram or email.",
+    alt: "Vitalii Prytula",
+  },
   ai: {
     title: "How I use AI",
     items: [
